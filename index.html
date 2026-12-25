@@ -99,11 +99,11 @@ canvas{display:block;touch-action:none;position:fixed;inset:0}
 <script>
 /* The lock: nothing opens before this moment (Italian time, +01:00 in December). */
 (()=>{
-  const OPEN=Date.parse('2026-12-25T12:00:00+01:00');
+  const OPEN=Date.parse('2026-12-25T10:00:00+01:00');
   const $=id=>document.getElementById(id), lock=$('lock');
   let lang='en'; try{ lang=JSON.parse(localStorage.getItem('gift-set-v2')||'{}').lang==='it'?'it':'en'; }catch{}
-  const L={en:{when:'OPENS 25.12.2026 · 12:00 (ITALY)', open:'♥ OPEN', ready:'* It is time.', lines:['* Something here is still sleeping.','* Not yet. Good things bloom at noon.','* You keep knocking. The flowers giggle.','* Patience fills you with determination.']},
-           it:{when:'SI APRE IL 25.12.2026 ALLE 12:00', open:'♥ APRI', ready:'* È ora.', lines:['* Qui qualcosa sta ancora dormendo.','* Non ancora. Le cose belle sbocciano a mezzogiorno.','* Continui a bussare. I fiori ridacchiano.','* La pazienza ti riempie di determinazione.']}}[lang];
+  const L={en:{when:'OPENS 25.12.2026 · 10:00 (ITALY)', open:'♥ OPEN', ready:'* It is time.', lines:['* Something here is still sleeping.','* Not yet. Good things bloom at ten.','* You keep knocking. The flowers giggle.','* Patience fills you with determination.']},
+           it:{when:'SI APRE IL 25.12.2026 ALLE 10:00', open:'♥ APRI', ready:'* È ora.', lines:['* Qui qualcosa sta ancora dormendo.','* Non ancora. Le cose belle sbocciano alle dieci.','* Continui a bussare. I fiori ridacchiano.','* La pazienza ti riempie di determinazione.']}}[lang];
   // #preview lets the sender look before the time
   if(location.hash==='#preview'){ lock.remove(); return; }
   let skew=0;                                   // server time minus phone time, only if the phone clock is well off
